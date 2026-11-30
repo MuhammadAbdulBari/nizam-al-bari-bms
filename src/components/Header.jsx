@@ -44,7 +44,6 @@ export default function Header() {
               ))}
             </nav>
             <div className="navr">
-              <a className="callb" href={`tel:${CONTACT.landline.tel}`} aria-label={`Call ${CONTACT.landline.show}`}><Icon name="phone" size={20} /></a>
               <Link to="/contact" className="btn btn-p btn-s qb" onClick={close}>Get a quote <Icon name="arrow" size={14} /></Link>
               <button className="burger" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
                 <Icon name={open ? 'x' : 'menu'} size={22} />
