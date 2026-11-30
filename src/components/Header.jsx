@@ -35,7 +35,9 @@ export default function Header() {
       <header className={`hd${scrolled ? ' sc' : ''}`}>
         <div className="wrap">
           <div className="nav">
-            <Link to="/" className="logo" onClick={close}><Mark />Nizam Al Bari</Link>
+            <Link to="/" className="logo" onClick={close} aria-label="Nizam Al Bari, home">
+              <Mark /><span className="lt">Nizam Al Bari</span>
+            </Link>
             <nav className="pl" aria-label="Main">
               {NAV.map((n) => (
                 <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => (isActive ? 'on' : '')}>{n.label}</NavLink>
