@@ -5,6 +5,7 @@ import { CONTACT, MAPS_URL, DIRECTIONS_URL, WA_GENERAL, WA_SERVICES, waLink } fr
 import MapArt from '../components/MapArt.jsx'
 import Icon from '../components/Icon.jsx'
 import { Faq } from '../components/Sections.jsx'
+import './Contact.css'
 
 const OPTIONS = ['Electrical', 'HVAC', 'Solar', 'Electromechanical', 'Electrical Building Materials']
 
@@ -90,79 +91,3 @@ export default function Contact() {
           </div>
 
           {/* form + map */}
-          <div className="cn-grid">
-            <Reveal className="cn-form">
-              {sent ? (
-                <div className="ok">
-                  <div className="okc"><Icon name="check" size={30} /></div>
-                  <h3>Thank you, {form.name || 'friend'}!</h3>
-                  <p>We’ve received your {service} request and will be in touch shortly.</p>
-                  <button className="btn btn-g" onClick={() => { setSent(false); setForm((f) => ({ ...f, name: '' })) }}>Send another</button>
-                </div>
-              ) : (
-                <form onSubmit={submit} noValidate={false}>
-                  <div>
-                    <h2>Request a free quote</h2>
-                    <p className="cn-sub">Tell us what you need and how to reach you.</p>
-                  </div>
-
-                  <div className="cn-two">
-                    <label className="cn-f">Full name
-                      <input required autoComplete="name" placeholder="Your name" value={form.name} onChange={set('name')} />
-                    </label>
-                    <label className="cn-f">Email
-                      <input required type="email" autoComplete="email" inputMode="email" placeholder="you@example.com" value={form.email} onChange={set('email')} />
-                    </label>
-                  </div>
-
-                  <label className="cn-f">Phone / WhatsApp <small>(optional)</small>
-                    <input type="tel" autoComplete="tel" inputMode="tel" placeholder="03xx xxxxxxx" value={form.phone} onChange={set('phone')} />
-                  </label>
-
-                  <div className="cn-f" role="group" aria-label="What do you need?">
-                    I need
-                    <div className="cn-chips">
-                      {OPTIONS.map((s) => (
-                        <button type="button" key={s} className={service === s ? 'on' : ''} aria-pressed={service === s} onClick={() => setService(s)}>{s}</button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <label className="cn-f">Project details
-                    <textarea required rows="5" placeholder="Tell us about the job: location, size, timeline…" value={form.message} onChange={set('message')} />
-                  </label>
-
-                  <div className="hp" aria-hidden="true"><label>Website<input tabIndex="-1" autoComplete="off" value={form.website} onChange={set('website')} /></label></div>
-
-                  {status === 'error' && (
-                    <p className="err" role="alert">{error} You can also call {CONTACT.landline.show} or message us on WhatsApp.</p>
-                  )}
-
-                  <button className="btn btn-p cn-submit" type="submit" disabled={status === 'sending'}>
-                    {status === 'sending' ? 'Sending…' : <>Send request <Icon name="arrow" size={16} /></>}
-                  </button>
-                  <p className="cn-note">We only use your details to reply to this enquiry.</p>
-                </form>
-              )}
-            </Reveal>
-
-            <Reveal className="cn-side" delay={100}>
-              <div className="mapbox"><MapArt /></div>
-              <div className="cn-btns">
-                <a href={MAPS_URL} {...ext} className="btn btn-p btn-s">Open in Google Maps <Icon name="arrow" size={14} /></a>
-                <a href={DIRECTIONS_URL} {...ext} className="btn btn-g btn-s">Get directions <Icon name="arrow" size={14} /></a>
-              </div>
-              <ul className="cn-list">
-                <li><i><Icon name="clock" size={18} /></i><span><b>Hours</b>{CONTACT.hours}</span></li>
-                <li><i><Icon name="pin" size={18} /></i><span><b>Location</b>{CONTACT.city}</span></li>
-                <li><i><Icon name="phone" size={18} /></i><span><b>Landline</b><a href={`tel:${CONTACT.landline.tel}`}>{CONTACT.landline.show}</a></span></li>
-              </ul>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <Faq />
-    </>
-  )
-}
